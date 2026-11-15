@@ -6,10 +6,9 @@ A responsive, single-page professional resume for GitHub Pages. It leads with ca
 
 ## Deploy to GitHub Pages
 
-1. Push this repository to `github.com/rabindranath-mishra/my-resume`.
-2. Open **Settings → Pages**.
-3. Set the source to the `main` branch and `/ (root)` folder.
-4. The site will be available at `https://rabindranath-mishra.github.io/my-resume/`.
+The workflow in `.github/workflows/deploy-pages.yml` publishes the static site after every push to `main`. You can also start a deployment manually from the **Actions** tab.
+
+For the first deployment, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. After the deployment workflow succeeds, the site is available at `https://rabindranath-mishra.github.io/my-resume/`.
 
 ## Updating the content
 
