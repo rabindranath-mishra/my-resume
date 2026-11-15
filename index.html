@@ -3,549 +3,699 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rabindranath Mishra — Resume</title>
-  <meta name="description" content="Professional resume of Rabindranath Mishra — Engineer at Philips, Bangalore." />
+  <meta name="theme-color" content="#f5f3ed" />
+  <meta name="description" content="Rabindranath Mishra — Senior Software Architect in HealthTech, computing platforms, and Edge AI. Explore professional experience and projects." />
+  <title>Rabindranath Mishra — Senior Software Architect</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    /* ─── Reset & Tokens ─── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
-      --bg:        #0d1117;
-      --surface:   #161b22;
-      --surface2:  #21262d;
-      --border:    #30363d;
-      --accent:    #58a6ff;
-      --accent2:   #3fb950;
-      --accent3:   #d2a8ff;
-      --accent4:   #f78166;
-      --text:      #e6edf3;
-      --muted:     #8b949e;
-      --radius:    10px;
-      --transition: 0.2s ease;
+      color-scheme: light;
+      --paper: #f5f3ed;
+      --ink: #1d2925;
+      --muted: #68716b;
+      --line: #deded5;
+      --card: #fffefa;
+      --green: #2b5945;
+      --green-dark: #193e30;
+      --orange: #e68a48;
+      --mono: "DM Mono", Consolas, monospace;
+      --sans: "DM Sans", system-ui, sans-serif;
+      --display: "Manrope", var(--sans);
     }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.65 var(--sans);
+      -webkit-font-smoothing: antialiased;
     }
 
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
 
-    /* ─── Layout ─── */
-    .page-wrap {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 2rem 1.5rem 4rem;
+    .page {
+      width: min(100% - 48px, 1100px);
+      margin-inline: auto;
     }
 
-    /* ─── Hero / Header ─── */
-    .hero {
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-      padding: 2.5rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      margin-bottom: 1.5rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse at top left, rgba(88,166,255,0.08) 0%, transparent 60%);
-      pointer-events: none;
-    }
-
-    .avatar {
-      width: 100px;
-      height: 100px;
-      border-radius: 50%;
-      border: 3px solid var(--accent);
-      flex-shrink: 0;
-      object-fit: cover;
-    }
-
-    .hero-info h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-    }
-
-    .hero-info .title {
-      color: var(--accent);
-      font-size: 1.05rem;
-      font-weight: 500;
-      margin-top: 0.3rem;
-    }
-
-    .hero-info .location {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-top: 0.3rem;
-    }
-
-    .hero-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-top: 1rem;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.3rem 0.8rem;
-      border-radius: 20px;
-      font-size: 0.82rem;
-      font-weight: 500;
-      border: 1px solid var(--border);
-      background: var(--surface2);
-      transition: border-color var(--transition), color var(--transition);
-    }
-
-    .pill:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-    .pill svg { width: 14px; height: 14px; fill: currentColor; }
-
-    /* ─── Section ─── */
-    section {
-      margin-bottom: 1.5rem;
-    }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      margin-bottom: 1rem;
-      padding-bottom: 0.6rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-header h2 {
-      font-size: 1rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-    }
-
-    .section-icon {
-      font-size: 1rem;
-    }
-
-    /* ─── Experience Card ─── */
-    .exp-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.25rem 1.5rem;
-      margin-bottom: 0.75rem;
-      transition: border-color var(--transition);
-    }
-
-    .exp-card:hover { border-color: var(--accent); }
-
-    .exp-header {
+    .topbar {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 0.4rem;
+      align-items: center;
+      min-height: 76px;
+      border-bottom: 1px solid var(--line);
     }
 
-    .exp-title {
-      font-weight: 600;
-      font-size: 1rem;
-    }
-
-    .exp-company {
-      color: var(--accent);
-      font-size: 0.9rem;
-      font-weight: 500;
-    }
-
-    .exp-date {
-      font-size: 0.8rem;
-      color: var(--muted);
-      white-space: nowrap;
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    .exp-desc {
-      margin-top: 0.6rem;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .exp-desc ul {
-      padding-left: 1.2rem;
-      margin-top: 0.3rem;
-    }
-
-    .exp-desc li { margin-bottom: 0.25rem; }
-
-    /* ─── Skill Tags ─── */
-    .skills-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .skill-tag {
-      padding: 0.3rem 0.8rem;
-      border-radius: 6px;
-      font-size: 0.82rem;
-      font-weight: 500;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    /* ─── Repo Cards ─── */
-    .repos-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 1rem;
-    }
-
-    .repo-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.1rem 1.25rem;
-      display: flex;
-      flex-direction: column;
-      transition: border-color var(--transition), transform var(--transition);
-    }
-
-    .repo-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
+    .wordmark {
+      color: var(--green-dark);
+      font: 500 13px var(--mono);
+      letter-spacing: .04em;
       text-decoration: none;
     }
 
-    .repo-name {
+    .nav {
       display: flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 28px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav a { text-decoration: none; }
+    .nav a:hover { color: var(--green); }
+
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 250px;
+      gap: 48px;
+      align-items: center;
+      padding: 78px 0 70px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow, .section-kicker {
+      color: var(--green);
+      font: 500 11px var(--mono);
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 720px;
+      margin: 17px 0 20px;
+      font: 600 clamp(3rem, 7vw, 5.8rem)/1.02 var(--display);
+      letter-spacing: -.075em;
+    }
+
+    h1 span { color: var(--green); }
+
+    .intro {
+      max-width: 620px;
+      margin-bottom: 28px;
+      color: #535e57;
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .hero-links { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 0 17px;
+      border: 1px solid var(--green);
+      border-radius: 4px;
+      background: var(--green);
+      color: white;
+      font-size: 13px;
       font-weight: 600;
-      font-size: 0.95rem;
-      color: var(--accent);
-      margin-bottom: 0.4rem;
+      text-decoration: none;
+      transition: background .18s ease, transform .18s ease;
     }
 
-    .repo-name svg { width: 14px; height: 14px; fill: currentColor; flex-shrink: 0; }
+    .button:hover { background: var(--green-dark); transform: translateY(-2px); }
+    .button.secondary { background: transparent; color: var(--green); }
+    .button.secondary:hover { background: #e9eee8; }
+    .button svg { width: 15px; height: 15px; fill: currentColor; }
 
-    .repo-desc {
-      font-size: 0.85rem;
+    .hero-aside {
+      display: grid;
+      gap: 20px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--card);
+    }
+
+    .hero-aside .aside-label {
+      display: block;
       color: var(--muted);
+      font: 10px var(--mono);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .hero-aside strong {
+      display: block;
+      margin-top: 4px;
+      font: 600 15px var(--display);
+    }
+
+    .hero-aside a { color: var(--green); font-size: 13px; overflow-wrap: anywhere; }
+
+    .facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      margin-top: 30px;
+    }
+
+    .fact { padding: 0 20px; border-left: 1px solid var(--line); }
+    .fact:first-child { padding-left: 0; border-left: 0; }
+    .fact strong { display: block; font: 600 17px var(--display); }
+    .fact span { color: var(--muted); font-size: 12px; }
+
+    section { padding: 78px 0; border-bottom: 1px solid var(--line); }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .section-heading h2 {
+      margin: 8px 0 0;
+      font: 600 clamp(2rem, 4vw, 3rem)/1.1 var(--display);
+      letter-spacing: -.06em;
+    }
+
+    .section-heading p {
+      max-width: 390px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 24px;
+    }
+
+    .about-copy, .profile-card {
+      padding: 26px 28px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--card);
+    }
+
+    .about-copy p { margin: 0; color: #535e57; font-size: 15px; line-height: 1.9; }
+    .about-copy p + p { margin-top: 15px; }
+    .profile-card { display: flex; flex-direction: column; justify-content: space-between; }
+    .profile-card .label { color: var(--muted); font: 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .profile-card strong { display: block; margin-top: 5px; font: 600 19px var(--display); }
+    .profile-card .profile-line + .profile-line { margin-top: 22px; }
+    .profile-card a { color: var(--green); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+    .experience-list { display: grid; gap: 16px; }
+    .experience-card, .education-card {
+      padding: 25px 28px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--card);
+    }
+
+    .experience-company {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .experience-company h3, .education-card h3 {
+      margin: 0;
+      font: 600 20px var(--display);
+      letter-spacing: -.035em;
+    }
+
+    .experience-company span, .experience-period {
+      color: var(--muted);
+      font: 11px var(--mono);
+    }
+
+    .role-list { display: grid; gap: 15px; }
+    .role {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 2px 20px;
+      padding-top: 14px;
+      border-top: 1px solid #e8e7df;
+    }
+
+    .role strong { font-size: 14px; font-weight: 600; }
+    .role .experience-period { grid-column: 2; grid-row: 1 / span 2; text-align: right; }
+    .role .location { color: var(--muted); font-size: 12px; }
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .highlight {
+      padding: 16px 18px;
+      border-left: 2px solid var(--orange);
+      background: #f3f2eb;
+      color: #535e57;
+      font-size: 13px;
+    }
+
+    .education-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .education-card p { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .project {
+      display: flex;
+      min-height: 260px;
+      flex-direction: column;
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--card);
+      color: inherit;
+      text-decoration: none;
+      transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+    }
+
+    .project:hover {
+      transform: translateY(-3px);
+      border-color: #8da494;
+      box-shadow: 0 12px 30px #1d29250d;
+    }
+
+    .project-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .project-type { color: var(--green); font: 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .project-arrow { color: var(--orange); font-size: 20px; }
+    .project h3 { margin: 25px 0 9px; font: 600 21px var(--display); letter-spacing: -.035em; }
+    .project p { margin-bottom: 22px; color: var(--muted); font-size: 14px; line-height: 1.75; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; }
+    .tag { padding: 4px 8px; border: 1px solid #e4e3db; border-radius: 3px; color: #606b64; font: 10px var(--mono); }
+
+    .topics { display: flex; flex-wrap: wrap; gap: 10px; }
+    .topic {
+      padding: 10px 15px;
+      border: 1px solid #d9ddd3;
+      border-radius: 3px;
+      background: #eceee7;
+      color: #35493d;
+      font-size: 13px;
+    }
+
+    .recommendations-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .recommendation {
+      display: flex;
+      min-height: 190px;
+      flex-direction: column;
+      padding: 22px 24px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--card);
+    }
+
+    .recommendation p {
       flex: 1;
-      margin-bottom: 0.8rem;
+      margin: 0 0 18px;
+      color: #535e57;
+      font-size: 14px;
+      line-height: 1.8;
     }
 
-    .repo-meta {
+    .recommender {
+      padding-top: 13px;
+      border-top: 1px solid #e8e7df;
+    }
+
+    .recommender a {
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .recommender a:hover { text-decoration: underline; }
+    .recommender span { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
+
+    .contact {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 1rem;
-      font-size: 0.78rem;
-      color: var(--muted);
+      gap: 24px;
+      padding: 38px;
+      border-radius: 6px;
+      background: var(--green-dark);
+      color: white;
     }
 
-    .repo-lang {
-      display: flex;
-      align-items: center;
-      gap: 0.3rem;
-    }
+    .contact h2 { margin: 8px 0 7px; font: 600 clamp(1.7rem, 4vw, 2.5rem)/1.15 var(--display); letter-spacing: -.055em; }
+    .contact p { max-width: 500px; margin: 0; color: #d3ddd4; font-size: 14px; }
+    .contact .section-kicker { color: #b7c8b7; }
+    .contact .button { flex-shrink: 0; border-color: #d7e2d7; background: transparent; }
+    .contact .button:hover { background: #ffffff19; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
 
-    .lang-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-    }
-
-    .lang-python  { background: #3572A5; }
-    .lang-ts      { background: #2b7489; }
-    .lang-other   { background: #8b949e; }
-
-    .repo-stars {
-      display: flex;
-      align-items: center;
-      gap: 0.3rem;
-    }
-
-    /* ─── Education ─── */
-    .edu-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.1rem 1.5rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .edu-degree { font-weight: 600; }
-    .edu-school { color: var(--accent); font-size: 0.9rem; margin-top: 0.1rem; }
-    .edu-year   { font-size: 0.8rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; margin-top: 0.1rem; }
-
-    /* ─── About / Summary ─── */
-    .about-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      border-radius: var(--radius);
-      padding: 1.25rem 1.5rem;
-      font-size: 0.95rem;
-      line-height: 1.75;
-      color: var(--text);
-    }
-
-    /* ─── Footer ─── */
     footer {
-      text-align: center;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 25px 0 34px;
       color: var(--muted);
-      font-size: 0.8rem;
-      margin-top: 3rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border);
+      font: 11px var(--mono);
     }
 
-    footer a { color: var(--muted); }
-    footer a:hover { color: var(--accent); }
+    footer a { color: var(--green); text-decoration: none; }
 
-    /* ─── Responsive ─── */
-    @media (max-width: 600px) {
-      .hero { flex-direction: column; text-align: center; }
-      .hero-links { justify-content: center; }
-      .exp-header { flex-direction: column; }
+    @media (max-width: 700px) {
+      .page { width: min(100% - 36px, 540px); }
+      .topbar { min-height: 64px; flex-wrap: wrap; gap: 8px; padding: 12px 0; }
+      .nav { width: 100%; flex-wrap: wrap; justify-content: flex-start; gap: 8px 16px; font-size: 11px; }
+      .hero { grid-template-columns: 1fr; gap: 36px; padding: 68px 0 60px; }
+      .hero-aside { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .hero-aside .aside-item:last-child { grid-column: 1 / -1; }
+      h1 { margin-top: 14px; font-size: clamp(3rem, 14vw, 5rem); }
+      .intro { font-size: 15px; }
+      section { padding: 58px 0; }
+      .section-heading { align-items: start; flex-direction: column; gap: 12px; }
+      .about-grid, .projects-grid { grid-template-columns: 1fr; }
+      .recommendations-grid { grid-template-columns: 1fr; }
+      .education-grid, .highlights { grid-template-columns: 1fr; }
+      .experience-card, .education-card { padding: 21px 20px; }
+      .role { grid-template-columns: 1fr; gap: 3px; }
+      .role .experience-period { grid-column: auto; grid-row: auto; text-align: left; }
+      .experience-company { align-items: start; flex-direction: column; gap: 3px; }
+      .project { min-height: 230px; }
+      .contact { align-items: start; flex-direction: column; padding: 28px 24px; }
+      footer { flex-direction: column; gap: 7px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+
+    @media print {
+      :root { --paper: white; }
+      .page { width: 100%; }
+      .nav, .hero-links, .contact .button { display: none; }
+      .hero { grid-template-columns: minmax(0, 1fr) 220px; gap: 24px; padding: 30px 0; }
+      .hero-aside { padding: 16px; }
+      section { padding: 30px 0; break-inside: avoid; }
+      .project, .about-copy, .profile-card { background: white; break-inside: avoid; }
+      a { text-decoration: none; }
     }
   </style>
 </head>
 <body>
-<div class="page-wrap">
+  <div class="page">
+    <header class="topbar">
+      <a class="wordmark" href="#home">RM / PORTFOLIO</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#about">Profile</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#recommendations">Recommendations</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
 
-  <!-- ════════ HERO ════════ -->
-  <header class="hero">
-    <img
-      src="https://avatars.githubusercontent.com/u/70759712?v=4"
-      alt="Rabindranath Mishra"
-      class="avatar"
-    />
-    <div class="hero-info">
-      <h1>Rabindranath Mishra</h1>
-      <!-- UPDATE: Replace with your actual title from LinkedIn -->
-      <div class="title">Senior Engineer · Philips</div>
-      <div class="location">📍 Bangalore, India</div>
-      <div class="hero-links">
-        <a class="pill" href="https://www.linkedin.com/in/rabindranath-mishra/" target="_blank" rel="noopener">
-          <!-- LinkedIn icon -->
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452H17.01v-5.569c0-1.328-.023-3.037-1.851-3.037-1.853 0-2.136 1.447-2.136 2.941v5.665H9.587V9h3.302v1.561h.046c.46-.872 1.583-1.791 3.258-1.791 3.484 0 4.128 2.293 4.128 5.274v6.408zM5.337 7.433a1.92 1.92 0 1 1 0-3.84 1.92 1.92 0 0 1 0 3.84zM6.955 20.452H3.72V9h3.235v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.226.792 24 1.771 24h20.451C23.2 24 24 23.226 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          LinkedIn
-        </a>
-        <a class="pill" href="https://github.com/rabindranath-mishra" target="_blank" rel="noopener">
-          <!-- GitHub icon -->
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-          GitHub
-        </a>
-        <a class="pill" href="https://twitter.com/rabindranathm" target="_blank" rel="noopener">
-          <!-- X/Twitter icon -->
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-          @rabindranathm
-        </a>
-        <!-- UPDATE: Add your email below -->
-        <!-- <a class="pill" href="mailto:your@email.com">✉ Email</a> -->
-      </div>
-    </div>
-  </header>
-
-  <!-- ════════ ABOUT ════════ -->
-  <section>
-    <div class="section-header">
-      <span class="section-icon">👤</span>
-      <h2>About</h2>
-    </div>
-    <!-- UPDATE: Replace this summary with text from your LinkedIn "About" section -->
-    <div class="about-box">
-      Experienced engineer at Philips based in Bangalore, India. Passionate about building
-      hardware and software solutions — from embedded systems and electronics to AI-powered
-      applications. I enjoy combining deep engineering fundamentals with modern tooling to
-      create things that matter. Always curious, always learning.
-      <br/><br/>
-      <em style="color:var(--muted); font-size:0.85rem;">
-        → <a href="https://www.linkedin.com/in/rabindranath-mishra/">View full profile on LinkedIn</a>
-      </em>
-    </div>
-  </section>
-
-  <!-- ════════ EXPERIENCE ════════ -->
-  <section>
-    <div class="section-header">
-      <span class="section-icon">💼</span>
-      <h2>Experience</h2>
-    </div>
-
-    <!-- UPDATE: Fill in details from LinkedIn. Add/remove cards as needed. -->
-
-    <div class="exp-card">
-      <div class="exp-header">
+    <main>
+      <section class="hero" id="home" aria-labelledby="name">
         <div>
-          <div class="exp-title">Senior Engineer</div>
-          <div class="exp-company">Philips</div>
-        </div>
-        <div class="exp-date"><!-- e.g. Jan 2020 – Present --></div>
-      </div>
-      <div class="exp-desc">
-        <!-- Add bullet points from your LinkedIn experience -->
-        <ul>
-          <li>Add your key responsibilities and achievements here.</li>
-          <li>Quantify impact where possible (e.g., "Reduced latency by 30%").</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Add more exp-card blocks for previous roles -->
-
-  </section>
-
-  <!-- ════════ EDUCATION ════════ -->
-  <section>
-    <div class="section-header">
-      <span class="section-icon">🎓</span>
-      <h2>Education</h2>
-    </div>
-
-    <!-- UPDATE: Fill in from LinkedIn -->
-    <div class="edu-card">
-      <div class="edu-degree"><!-- e.g. B.Tech in Electronics & Communication --></div>
-      <div class="edu-school"><!-- e.g. National Institute of Technology --></div>
-      <div class="edu-year"><!-- e.g. 2010 – 2014 --></div>
-    </div>
-
-  </section>
-
-  <!-- ════════ SKILLS ════════ -->
-  <section>
-    <div class="section-header">
-      <span class="section-icon">🛠</span>
-      <h2>Skills</h2>
-    </div>
-    <!-- UPDATE: Customise from your LinkedIn Skills section -->
-    <div class="skills-grid">
-      <span class="skill-tag">Python</span>
-      <span class="skill-tag">TypeScript</span>
-      <span class="skill-tag">Embedded Systems</span>
-      <span class="skill-tag">Electronics Design</span>
-      <span class="skill-tag">Raspberry Pi</span>
-      <span class="skill-tag">AI / LLM</span>
-      <span class="skill-tag">React</span>
-      <span class="skill-tag">Node.js</span>
-      <span class="skill-tag">Git</span>
-      <span class="skill-tag">Linux</span>
-      <!-- Add more skill-tag spans here -->
-    </div>
-  </section>
-
-  <!-- ════════ GITHUB PROJECTS ════════ -->
-  <section>
-    <div class="section-header">
-      <span class="section-icon">🗂</span>
-      <h2>GitHub Projects</h2>
-    </div>
-    <div class="repos-grid">
-
-      <!-- Repo: my-esp-p3a-amplifier -->
-      <a class="repo-card" href="https://github.com/rabindranath-mishra/my-esp-p3a-amplifier" target="_blank" rel="noopener">
-        <div class="repo-name">
-          <svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8V1.5Z"/></svg>
-          my-esp-p3a-amplifier
-        </div>
-        <div class="repo-desc">
-          Custom ESP P3A audio amplifier build — hardware design, schematics, and build documentation for a DIY high-fidelity amplifier project.
-        </div>
-        <div class="repo-meta">
-          <div class="repo-lang">
-            <div class="lang-dot lang-other"></div>
-            Hardware / Electronics
+          <div class="eyebrow">Senior Software Architect | HealthTech | Computing Platforms | Edge AI</div>
+          <h1 id="name">Rabindranath<br /><span>Mishra.</span></h1>
+          <p class="intro">
+            I architect healthcare computing platforms that bring together advanced hardware, robust operating systems, and scalable software. With 20+ years in medical devices, I work across software architecture, embedded systems, and Edge AI.
+          </p>
+          <div class="hero-links">
+            <a class="button" href="#experience">View experience <span aria-hidden="true">↓</span></a>
+            <a class="button secondary" href="mailto:rabindranathm@gmail.com">Email me <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="repo-stars">⭐ 0</div>
-        </div>
-      </a>
-
-      <!-- Repo: Study_Agent -->
-      <a class="repo-card" href="https://github.com/rabindranath-mishra/Study_Agent" target="_blank" rel="noopener">
-        <div class="repo-name">
-          <svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8V1.5Z"/></svg>
-          Study_Agent
-        </div>
-        <div class="repo-desc">
-          An AI-powered study agent built in Python. Automates learning workflows, generates study materials, and helps track progress using LLM capabilities.
-        </div>
-        <div class="repo-meta">
-          <div class="repo-lang">
-            <div class="lang-dot lang-python"></div>
-            Python
+          <div class="facts" aria-label="Profile highlights">
+            <div class="fact"><strong>20+ years</strong><span>Medical device software</span></div>
+            <div class="fact"><strong>13+ years</strong><span>At Philips</span></div>
+            <div class="fact"><strong>Architecture</strong><span>Platforms &amp; Edge AI</span></div>
           </div>
-          <div class="repo-stars">⭐ 0</div>
         </div>
-      </a>
-
-      <!-- Repo: GameBoyZero ⭐ 6 stars -->
-      <a class="repo-card" href="https://github.com/rabindranath-mishra/GameBoyZero" target="_blank" rel="noopener">
-        <div class="repo-name">
-          <svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8V1.5Z"/></svg>
-          GameBoyZero
-        </div>
-        <div class="repo-desc">
-          Raspberry Pi Zero 2W-based recreation of a GameBoy Advance–style retro handheld gaming console — complete hardware design and software stack.
-        </div>
-        <div class="repo-meta">
-          <div class="repo-lang">
-            <div class="lang-dot lang-other"></div>
-            Hardware / RPi
+        <aside class="hero-aside" aria-label="Contact and profile details">
+          <div class="aside-item">
+            <span class="aside-label">Current organization</span>
+            <strong>Philips</strong>
           </div>
-          <div class="repo-stars">⭐ 6</div>
-        </div>
-      </a>
-
-      <!-- Repo: srgf_sri_jagannath_trust_web -->
-      <a class="repo-card" href="https://github.com/rabindranath-mishra/srgf_sri_jagannath_trust_web" target="_blank" rel="noopener">
-        <div class="repo-name">
-          <svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8V1.5Z"/></svg>
-          srgf_sri_jagannath_trust_web
-        </div>
-        <div class="repo-desc">
-          Official website for SRGF Sri Jagannath Trust — a TypeScript/React web application with GitHub Pages deployment for a charitable organisation.
-        </div>
-        <div class="repo-meta">
-          <div class="repo-lang">
-            <div class="lang-dot lang-ts"></div>
-            TypeScript
+          <div class="aside-item">
+            <span class="aside-label">Location</span>
+            <strong>Bengaluru, India</strong>
           </div>
-          <div class="repo-stars">⭐ 0</div>
+          <div class="aside-item">
+            <span class="aside-label">Email</span>
+            <a href="mailto:rabindranathm@gmail.com">rabindranathm@gmail.com</a>
+          </div>
+        </aside>
+      </section>
+
+      <section id="about" aria-labelledby="about-title">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker">01 / About</div>
+            <h2 id="about-title">Technology for healthcare.</h2>
+          </div>
+          <p>Software architecture and computing platforms for complex, real-world medical devices.</p>
         </div>
-      </a>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>
+              I’m a Senior Software Architect with over 20 years of experience in the medical devices domain. I design computing platforms that bring together hardware, operating systems, and scalable infrastructure to address healthcare challenges.
+            </p>
+            <p>
+              My work includes software platforms for liquid chromatography systems, modernizing mainframe and monolithic applications, secure remote software distribution for medical devices, and Edge AI platforms. Outside work, I build audio amplifiers, gaming PCs, and Raspberry Pi and microcontroller projects.
+            </p>
+          </div>
+          <div class="profile-card">
+            <div>
+              <div class="profile-line">
+                <span class="label">Based in</span>
+                <strong>Bengaluru, Karnataka, India</strong>
+              </div>
+              <div class="profile-line">
+                <span class="label">Current role</span>
+                <strong>Senior Architect · Philips</strong>
+              </div>
+              <div class="profile-line">
+                <span class="label">Email</span>
+                <strong><a href="mailto:rabindranathm@gmail.com">rabindranathm@gmail.com</a></strong>
+              </div>
+            </div>
+            <a href="https://www.linkedin.com/in/rabindranath-mishra/" target="_blank" rel="noopener noreferrer">View LinkedIn profile ↗</a>
+          </div>
+        </div>
+      </section>
 
-    </div>
-  </section>
+      <section id="experience" aria-labelledby="experience-title">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker">02 / Career</div>
+            <h2 id="experience-title">Experience &amp; impact.</h2>
+          </div>
+          <p>More than two decades building and evolving software for healthcare and computing platforms.</p>
+        </div>
+        <div class="experience-list">
+          <article class="experience-card">
+            <div class="experience-company">
+              <h3>Philips</h3>
+              <span>13 years 8 months</span>
+            </div>
+            <div class="role-list">
+              <div class="role"><strong>Senior Architect</strong><span class="experience-period">Apr 2022 – Present</span><span class="location">Bengaluru, Karnataka, India</span></div>
+              <div class="role"><strong>Software Architect II</strong><span class="experience-period">Apr 2018 – Apr 2022</span><span class="location">Bengaluru, Karnataka, India</span></div>
+              <div class="role"><strong>Software Architect</strong><span class="experience-period">Apr 2016 – Apr 2018</span><span class="location">Bengaluru, Karnataka, India</span></div>
+              <div class="role"><strong>Senior Technical Specialist</strong><span class="experience-period">Apr 2013 – Apr 2016</span><span class="location">Bengaluru, Karnataka, India</span></div>
+            </div>
+          </article>
+          <article class="experience-card">
+            <div class="experience-company"><h3>GE Healthcare</h3></div>
+            <div class="role-list">
+              <div class="role"><strong>Senior System Specialist</strong><span class="experience-period">Oct 2012 – Apr 2013</span><span class="location">Bengaluru, India</span></div>
+              <div class="role"><strong>System Specialist</strong><span class="experience-period">Apr 2011 – Oct 2012</span></div>
+              <div class="role"><strong>Senior Design Engineer</strong><span class="experience-period">Jan 2010 – Apr 2011</span></div>
+              <div class="role"><strong>Consultant</strong><span class="experience-period">Jul 2005 – Mar 2009</span></div>
+            </div>
+          </article>
+          <article class="experience-card">
+            <div class="experience-company"><h3>Mphasis, an HP Company</h3></div>
+            <div class="role-list">
+              <div class="role"><strong>Software Engineer</strong><span class="experience-period">Jul 2005 – Jan 2010</span></div>
+            </div>
+          </article>
+        </div>
+        <div class="highlights" aria-label="Selected professional contributions">
+          <div class="highlight">Designed and developed a software platform for a world-leading liquid chromatography system.</div>
+          <div class="highlight">Led the transition of mainframe-based monolithic software to modern distributed architecture.</div>
+          <div class="highlight">Modernized legacy applications into flexible, cloud-ready microservices platforms.</div>
+          <div class="highlight">Introduced secure remote software distribution for medical devices and built Edge AI computing platforms.</div>
+        </div>
+      </section>
 
-  <!-- ════════ FOOTER ════════ -->
-  <footer>
-    <p>
-      Built with ❤️ &amp; hosted on
-      <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a> ·
-      <a href="https://github.com/rabindranath-mishra" target="_blank" rel="noopener">@rabindranath-mishra</a>
-    </p>
-  </footer>
+      <section id="skills" aria-labelledby="skills-title">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker">03 / Core capabilities</div>
+            <h2 id="skills-title">Skills &amp; expertise.</h2>
+          </div>
+          <p>Professional expertise, followed by technical interests reflected in personal projects.</p>
+        </div>
+        <div class="topics" aria-label="Skills and interests">
+          <span class="topic">Software Architecture</span>
+          <span class="topic">HealthTech &amp; Medical Devices</span>
+          <span class="topic">Computing Platforms</span>
+          <span class="topic">Edge AI</span>
+          <span class="topic">C#</span>
+          <span class="topic">C++</span>
+          <span class="topic">Linux</span>
+          <span class="topic">Windows OS</span>
+          <span class="topic">AI-SDLC</span>
+          <span class="topic">Computer Hardware</span>
+          <span class="topic">Embedded Systems</span>
+          <span class="topic">EDA</span>
+          <span class="topic">Audio Amplifiers</span>
+          <span class="topic">Raspberry Pi</span>
+          <span class="topic">Arduino</span>
+          <span class="topic">Microservices</span>
+          <span class="topic">Distributed Systems</span>
+        </div>
+      </section>
 
-</div>
+      <section id="recommendations" aria-labelledby="recommendations-title">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker">04 / Professional feedback</div>
+            <h2 id="recommendations-title">Recommendations.</h2>
+          </div>
+          <p>Selected themes from colleague and client recommendations on LinkedIn, summarized here for readability.</p>
+        </div>
+        <div class="recommendations-grid">
+          <article class="recommendation">
+            <p>Recognized for deep technical and domain expertise, mentoring and coaching colleagues, and leading with empathy to help others grow.</p>
+            <div class="recommender">
+              <a href="https://www.linkedin.com/in/abinashojha/" target="_blank" rel="noopener noreferrer">Abinash Kumar Ojha</a>
+              <span>Lead Software Engineer at DocuSign · Former colleague · Mar 2023</span>
+            </div>
+          </article>
+          <article class="recommendation">
+            <p>Remembered as a quick learner and dedicated teammate who could make complex technical problems simpler to implement.</p>
+            <div class="recommender">
+              <a href="https://www.linkedin.com/in/sagaut/" target="_blank" rel="noopener noreferrer">Saurabh Gautam</a>
+              <span>Solution Architect &amp; Engineering Manager · Former teammate · Apr 2010</span>
+            </div>
+          </article>
+          <article class="recommendation">
+            <p>Praised for anticipating both stated requirements and implicit needs, including performance and user experience, with well-designed solutions.</p>
+            <div class="recommender">
+              <a href="https://www.linkedin.com/in/stefan-simon-46b32b4/" target="_blank" rel="noopener noreferrer">Stefan Simon</a>
+              <span>Lead Project Manager at Cytiva · Client · Apr 2009</span>
+            </div>
+          </article>
+          <article class="recommendation">
+            <p>Highlighted consistent, on-time delivery of quality solutions, strong problem-solving, and a developing strength in systems architecture.</p>
+            <div class="recommender">
+              <a href="https://www.linkedin.com/in/haraldvonsydow/" target="_blank" rel="noopener noreferrer">Harald von Sydow</a>
+              <span>Director / CTO / COO / Head of Business Development · Client · Mar 2009</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="projects" aria-labelledby="projects-title">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker">05 / Personal projects</div>
+            <h2 id="projects-title">Hands-on builds.</h2>
+          </div>
+          <p>Outside my professional work, these projects show my maker and builder side—from custom electronics and Raspberry Pi hardware to practical software. Each links to its source and build notes.</p>
+        </div>
+        <div class="projects-grid">
+          <a class="project" href="https://github.com/rabindranath-mishra/GameBoyZero" target="_blank" rel="noopener noreferrer">
+            <div class="project-top"><span class="project-type">Hardware · Raspberry Pi</span><span class="project-arrow" aria-hidden="true">↗</span></div>
+            <h3>GameBoyZero</h3>
+            <p>A Raspberry Pi Zero 2 W handheld inspired by the Game Boy Advance, with a 3.5-inch display, GPIO controls, RetroPie, and a 3D-printed case.</p>
+            <div class="tags"><span class="tag">Raspberry Pi</span><span class="tag">RetroPie</span><span class="tag">3D printing</span></div>
+          </a>
+          <a class="project" href="https://github.com/rabindranath-mishra/Study_Agent" target="_blank" rel="noopener noreferrer">
+            <div class="project-top"><span class="project-type">AI · Learning tools</span><span class="project-arrow" aria-hidden="true">↗</span></div>
+            <h3>Study Agent</h3>
+            <p>A Python-based, multi-agent study system built around Obsidian. It organizes learning into guided workflows, practice, revision planning, and durable study notes.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Obsidian</span><span class="tag">Multi-agent</span></div>
+          </a>
+          <a class="project" href="https://github.com/rabindranath-mishra/my-esp-p3a-amplifier" target="_blank" rel="noopener noreferrer">
+            <div class="project-top"><span class="project-type">Electronics · DIY audio</span><span class="project-arrow" aria-hidden="true">↗</span></div>
+            <h3>ESP P3A Amplifier</h3>
+            <p>A custom stereo Class AB amplifier build, bringing together the amplifier stage, a low-noise linear power supply, soft start, speaker protection, and grounding.</p>
+            <div class="tags"><span class="tag">Class AB</span><span class="tag">KiCad</span><span class="tag">DIY audio</span></div>
+          </a>
+          <a class="project" href="https://github.com/rabindranath-mishra/srgf_sri_jagannath_trust_web" target="_blank" rel="noopener noreferrer">
+            <div class="project-top"><span class="project-type">Web · Community</span><span class="project-arrow" aria-hidden="true">↗</span></div>
+            <h3>SRGF Sri Jagannath Trust</h3>
+            <p>A mobile-first website for a Bengaluru community trust, designed to share its mission, events, gallery, and ways to get involved.</p>
+            <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Tailwind CSS</span></div>
+          </a>
+        </div>
+      </section>
+
+      <section id="education" aria-labelledby="education-title">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker">06 / Education</div>
+            <h2 id="education-title">Education.</h2>
+          </div>
+        </div>
+        <div class="education-grid">
+          <article class="education-card">
+            <h3>Orissa University of Agriculture and Technology</h3>
+            <p>B.Tech, Electronics &amp; Instrumentation · 1999–2003</p>
+          </article>
+          <article class="education-card">
+            <h3>Ispat Bidtapitha</h3>
+            <p>High school · 1993–1995</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-title">
+        <div class="contact">
+          <div>
+            <div class="section-kicker">Let’s connect</div>
+            <h2 id="contact-title">Let’s build what’s next.</h2>
+            <p>For professional conversations, reach me by email or connect with me on LinkedIn. Explore my personal projects on GitHub.</p>
+          </div>
+          <a class="button" href="mailto:rabindranathm@gmail.com">
+            Email me <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="contact-links">
+          <a class="button secondary" href="https://www.linkedin.com/in/rabindranath-mishra/" target="_blank" rel="noopener noreferrer">LinkedIn profile <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="https://github.com/rabindranath-mishra" target="_blank" rel="noopener noreferrer">GitHub profile <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© <span id="year">2026</span> Rabindranath Mishra</span>
+      <span>Made for the web · Hosted on <a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">GitHub Pages</a></span>
+    </footer>
+  </div>
 </body>
 </html>
