@@ -407,15 +407,226 @@
       *, *::before, *::after { transition-duration: .01ms !important; }
     }
 
+    /* ---------- Print: a clean, paper-friendly resume ---------- */
+    @page {
+      size: A4;
+      margin: 13mm 14mm 14mm;
+    }
+
     @media print {
-      :root { --paper: white; }
-      .page { width: 100%; }
-      .nav, .hero-links, .contact .button { display: none; }
-      .hero { grid-template-columns: minmax(0, 1fr) 220px; gap: 24px; padding: 30px 0; }
-      .hero-aside { padding: 16px; }
-      section { padding: 30px 0; break-inside: avoid; }
-      .project, .about-copy, .profile-card { background: white; break-inside: avoid; }
-      a { text-decoration: none; }
+      :root {
+        --paper: #fff;
+        --ink: #000;
+        --muted: #3f3f3f;
+        --line: #b5b5b5;
+        --card: #fff;
+        --green: #000;
+        --green-dark: #000;
+        --orange: #000;
+      }
+
+      html { scroll-behavior: auto; }
+
+      body {
+        background: #fff;
+        color: #000;
+        font-family: var(--sans);
+        font-size: 10pt;
+        line-height: 1.45;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .page { width: auto; max-width: none; margin: 0; }
+
+      /* Screen-only chrome */
+      .topbar,
+      .nav,
+      .hero-links,
+      .project-arrow,
+      .button span,
+      footer span:last-child { display: none !important; }
+
+      /* Typography */
+      h1, h2, h3 { break-after: avoid-page; page-break-after: avoid; }
+      h1 { margin: 4pt 0 6pt; font-size: 26pt; line-height: 1.04; letter-spacing: -.03em; }
+      h2 { margin: 2pt 0 0; font-size: 15pt; line-height: 1.15; letter-spacing: -.02em; }
+      h3 { font-size: 11pt; }
+      p { orphans: 3; widows: 3; }
+      a { color: inherit; text-decoration: none; }
+
+      /* Hero */
+      .hero {
+        grid-template-columns: minmax(0, 1fr) 50mm;
+        gap: 8mm;
+        align-items: start;
+        padding: 0 0 5mm;
+        border-bottom: 1pt solid #8c8c8c;
+      }
+      .eyebrow { font-size: 8pt; letter-spacing: .1em; }
+      .intro { max-width: none; margin-bottom: 4mm; font-size: 9.5pt; line-height: 1.5; }
+      .facts { margin-top: 4mm; }
+      .fact strong { font-size: 10.5pt; }
+      .fact span { font-size: 8pt; }
+      .hero-aside { gap: 3mm; padding: 4mm; border: .5pt solid #b5b5b5; background: #fff; }
+      .hero-aside strong { font-size: 10pt; }
+      .hero-aside a { color: #000; font-size: 9pt; }
+
+      /* Sections */
+      section { padding: 4mm 0; border-bottom: .5pt solid #b5b5b5; }
+      .section-heading { margin-bottom: 3.5mm; }
+      .section-heading p { max-width: 72mm; font-size: 9pt; color: #3f3f3f; }
+
+      /* Cards */
+      .about-copy, .profile-card, .experience-card, .education-card,
+      .recommendation, .project {
+        padding: 4mm 4.5mm;
+        border: .5pt solid #b5b5b5;
+        border-radius: 2pt;
+        background: #fff;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .about-grid { gap: 4mm; }
+      .about-copy p { font-size: 9.5pt; line-height: 1.55; }
+      .about-copy p + p { margin-top: 2.5mm; }
+      .profile-card { gap: 4mm; justify-content: flex-start; }
+      .profile-card strong { font-size: 10.5pt; }
+      .profile-card .profile-line + .profile-line { margin-top: 3mm; }
+
+      /* Company blocks flow across pages so a long career list does not leave
+         half-empty sheets; each role stays intact. */
+      .experience-card {
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: none;
+        break-inside: auto;
+        page-break-inside: auto;
+      }
+      .experience-card + .experience-card { margin-top: 4mm; }
+      .experience-company { margin-bottom: 2.5mm; }
+      .role-list { gap: 2mm; }
+      .role { padding-top: 2mm; break-inside: avoid; page-break-inside: avoid; }
+      .role strong { font-size: 9.5pt; }
+
+      .highlights { gap: 2.5mm; margin-top: 3mm; }
+      .highlight {
+        padding: 2.5mm 3mm;
+        border-left: 1.5pt solid #6b6b6b;
+        background: #f4f4f4;
+        color: #000;
+        font-size: 8.5pt;
+        line-height: 1.4;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .topics { gap: 1.5mm; }
+      .topic {
+        padding: 1.2mm 2.5mm;
+        border: .5pt solid #a8a8a8;
+        background: #fff;
+        color: #000;
+        font-size: 8.5pt;
+      }
+
+      .recommendations-grid, .projects-grid, .education-grid { gap: 3mm; }
+      .recommendation { min-height: 0; }
+      .recommendation p { margin-bottom: 3mm; font-size: 9pt; line-height: 1.5; }
+      .recommender { padding-top: 2mm; }
+      .recommender a { color: #000; font-size: 9pt; }
+      .recommender span { font-size: 8pt; }
+
+      .project { min-height: 0; padding: 3mm 4mm; }
+      .project h3 { margin: 1.5mm 0 1mm; font-size: 11.5pt; }
+      .project p { margin-bottom: 2.5mm; font-size: 9pt; line-height: 1.5; }
+      .tags { gap: 1.2mm; }
+      .tag { padding: .8mm 1.5mm; border-color: #b5b5b5; font-size: 7.5pt; }
+      /* Keep the source visible on paper, since the card is a link */
+      .project::after {
+        content: attr(href);
+        display: block;
+        margin-top: 2.5mm;
+        color: #3f3f3f;
+        font-family: var(--mono);
+        font-size: 7.5pt;
+        overflow-wrap: anywhere;
+      }
+
+      .education-card p { margin-top: 1.5mm; font-size: 9pt; }
+
+      /* Contact: dark panel becomes a plain bordered block */
+      .contact {
+        display: block;
+        padding: 4mm;
+        border: .5pt solid #8c8c8c;
+        border-radius: 2pt;
+        background: #fff;
+        color: #000;
+      }
+      .contact h2 { margin: 2pt 0 1.5mm; font-size: 13pt; }
+      .contact p { max-width: none; color: #000; font-size: 9pt; }
+      .contact .section-kicker { color: #3f3f3f; }
+      .contact .button { display: none; }
+      .contact-links { display: block; margin-top: 2mm; }
+      .contact-links .button {
+        display: inline-block;
+        min-height: 0;
+        margin: 0 5mm 1mm 0;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: #000;
+        font-size: 8.5pt;
+        line-height: 1.45;
+      }
+      .contact-links .button::after {
+        content: " — " attr(href);
+        color: #3f3f3f;
+        font-family: var(--mono);
+        font-size: 8pt;
+      }
+
+      footer { padding: 2mm 0 0; color: #3f3f3f; font-size: 8pt; }
+      footer a { color: #000; }
+
+      /* Avoid orphaned headings and half-split blocks */
+      .section-heading, .experience-company, .project-top {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      /* Chrome does not fragment grid/flex containers across pages, which
+         leaves big gaps and pushes whole blocks to the next sheet. Use plain
+         block flow for the card lists so they paginate predictably. */
+      .experience-list,
+      .highlights,
+      .projects-grid,
+      .recommendations-grid,
+      .education-grid { display: block; }
+
+      .experience-list > *,
+      .highlights > *,
+      .projects-grid > *,
+      .recommendations-grid > *,
+      .education-grid > * {
+        display: block;
+        margin: 0 0 3mm;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .experience-list > .experience-card {
+        break-inside: auto;
+        page-break-inside: auto;
+      }
+
+      .recommendation p,
+      .project p { flex: none; }
+
+      .education-card { padding: 3mm 4mm; }
+
     }
   </style>
 </head>
@@ -490,7 +701,6 @@
             <p>
 			  At heart, I’m a systems builder who enjoys understanding how things work down to the component level. Away from work, you’ll usually find me soldering custom audio amplifiers, building gaming rigs, or prototyping with Raspberry Pis and microcontrollers.
 			</p>
-            </p>
           </div>
           <div class="profile-card">
             <div>
