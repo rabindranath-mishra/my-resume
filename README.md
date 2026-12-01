@@ -15,3 +15,9 @@ For the first deployment, open **Settings → Pages** and set **Build and deploy
 Edit `index.html` to update the profile, experience, education, project descriptions, links, or skills. The project cards link directly to the public repositories.
 
 The page uses plain HTML and CSS with no build step or JavaScript dependencies. Web fonts are loaded from Google Fonts, with system-font fallbacks.
+
+## Search visibility
+
+The page includes a canonical URL, social sharing metadata, and structured profile data. After deploying, verify the site in Google Search Console and submit `https://rabindranath-mishra.github.io/my-resume/sitemap.xml`. Indexing and search rankings are not guaranteed.
+
+If the site URL changes, update the canonical and social URLs and structured data in `index.html`, as well as `sitemap.xml`. A `robots.txt` for this project would need to be served from the domain root (`https://rabindranath-mishra.github.io/robots.txt`), not this repository's `/my-resume/` path.
